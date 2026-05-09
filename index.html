@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>M.Wajahat Javed  | Frontend Developer</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+		rel="stylesheet"
+		integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+		crossorigin="anonymous"
+	/>
+
+	<style>
+		:root {
+			--bg: #f4efe4;
+			--paper: #fffaf2;
+			--text: #1f2a37;
+			--muted: #5d6b7a;
+			--accent: #0b6e4f;
+			--accent-2: #f59e0b;
+			--card: #ffffff;
+			--shadow: 0 18px 38px rgba(31, 42, 55, 0.1);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Space Grotesk", "Segoe UI", sans-serif;
+			color: var(--text);
+			background:
+				radial-gradient(circle at 10% 10%, rgba(245, 158, 11, 0.22), transparent 30%),
+				radial-gradient(circle at 90% 5%, rgba(11, 110, 79, 0.16), transparent 35%),
+				linear-gradient(145deg, #f8f2e8, #f0eadf 55%, #e7dfd0);
+			min-height: 100vh;
+		}
+
+		.navbar {
+			backdrop-filter: blur(10px);
+			background: rgba(255, 250, 242, 0.85);
+			border-bottom: 1px solid rgba(31, 42, 55, 0.08);
+		}
+
+		.brand-title {
+			font-family: "Fraunces", Georgia, serif;
+			letter-spacing: 0.5px;
+			color: var(--text);
+		}
+
+		.hero {
+			padding: 7rem 0 4rem;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero-card,
+		.section-card {
+			background: var(--paper);
+			border-radius: 1.2rem;
+			box-shadow: var(--shadow);
+			border: 1px solid rgba(31, 42, 55, 0.08);
+		}
+
+		.hero-card {
+			padding: 2.5rem;
+		}
+
+		.hero h1 {
+			font-family: "Fraunces", Georgia, serif;
+			font-size: clamp(2rem, 6vw, 3.6rem);
+			line-height: 1.08;
+		}
+
+		.highlight {
+			color: var(--accent);
+		}
+
+		.hero p {
+			color: var(--muted);
+			max-width: 50ch;
+		}
+
+		.chip {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			padding: 0.4rem 0.75rem;
+			border-radius: 999px;
+			background: rgba(11, 110, 79, 0.12);
+			color: var(--accent);
+			font-size: 0.88rem;
+			font-weight: 600;
+			margin-right: 0.45rem;
+			margin-bottom: 0.5rem;
+		}
+
+		.btn-accent {
+			background: var(--accent);
+			border-color: var(--accent);
+			color: #fff;
+		}
+
+		.btn-accent:hover {
+			background: #095c42;
+			border-color: #095c42;
+			color: #fff;
+		}
+
+		.avatar-wrap {
+			display: grid;
+			place-items: center;
+			min-height: 100%;
+		}
+
+		.avatar {
+			width: min(320px, 100%);
+			aspect-ratio: 1;
+			border-radius: 34% 66% 60% 40% / 41% 44% 56% 59%;
+			background:
+				linear-gradient(165deg, rgba(11, 110, 79, 0.84), rgba(31, 42, 55, 0.85)),
+				url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80") center / cover;
+			border: 7px solid rgba(255, 255, 255, 0.7);
+			box-shadow: 0 20px 40px rgba(31, 42, 55, 0.25);
+			animation: floatCard 4.5s ease-in-out infinite;
+		}
+
+		.section-title {
+			font-family: "Fraunces", Georgia, serif;
+			font-size: clamp(1.5rem, 4vw, 2.2rem);
+			margin-bottom: 0.35rem;
+		}
+
+		.section-subtitle {
+			color: var(--muted);
+			margin-bottom: 2rem;
+		}
+
+		.stat {
+			text-align: center;
+			padding: 1.25rem;
+			border-radius: 1rem;
+			background: #fff;
+			border: 1px solid rgba(31, 42, 55, 0.08);
+			height: 100%;
+		}
+
+		.stat .number {
+			font-size: 2rem;
+			font-weight: 700;
+			color: var(--accent);
+			display: block;
+			line-height: 1;
+		}
+
+		.project-filter .btn {
+			border-radius: 999px;
+			margin-right: 0.45rem;
+			margin-bottom: 0.65rem;
+		}
+
+		.project-card {
+			border: 1px solid rgba(31, 42, 55, 0.09);
+			border-radius: 1rem;
+			overflow: hidden;
+			background: #fff;
+			transition: transform 0.22s ease, box-shadow 0.22s ease;
+			height: 100%;
+		}
+
+		.project-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 12px 28px rgba(31, 42, 55, 0.14);
+		}
+
+		.project-card img {
+			width: 100%;
+			height: 190px;
+			object-fit: cover;
+		}
+
+		.project-card .badge {
+			background: rgba(11, 110, 79, 0.12);
+			color: var(--accent);
+			font-weight: 600;
+		}
+
+		.fade-up {
+			opacity: 0;
+			transform: translateY(14px);
+			animation: fadeUp 0.8s ease forwards;
+		}
+
+		.delay-1 {
+			animation-delay: 0.15s;
+		}
+
+		.delay-2 {
+			animation-delay: 0.3s;
+		}
+
+		.contact-box {
+			background: linear-gradient(165deg, rgba(255, 250, 242, 0.9), rgba(245, 241, 232, 0.9));
+			border: 1px solid rgba(31, 42, 55, 0.1);
+			border-radius: 1rem;
+			padding: 1.4rem;
+		}
+
+		footer {
+			color: #4b5563;
+		}
+
+		@keyframes floatCard {
+			0%,
+			100% {
+				transform: translateY(0px);
+			}
+			50% {
+				transform: translateY(-10px);
+			}
+		}
+
+		@keyframes fadeUp {
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@media (max-width: 767.98px) {
+			.hero {
+				padding-top: 6rem;
+			}
+
+			.hero-card {
+				padding: 1.5rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg fixed-top">
+		<div class="container">
+			<a class="navbar-brand brand-title fw-bold" href="#home">Wajahat.dev</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+            <span style="margin-left: 50px;">
+                This is a demo portfolio website built with HTML, CSS, JavaScript, and Bootstrap. 
+           </span>
+			<div class="collapse navbar-collapse" id="mainNav">
+				<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+					<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+					<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+					<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<header class="hero" id="home">
+		<div class="container">
+			<div class="row g-4 align-items-center">
+				<div class="col-lg-7">
+					<div class="hero-card fade-up">
+						<span class="chip">Available for freelance work</span>
+						<h1 class="mt-2 mb-3">I build modern, <span class="highlight">user-friendly</span> websites.</h1>
+						<p class="mb-4">
+							Frontend developer focused on responsive design, clean code, and delightful user experience.
+							This demo site can be used as a CV project to show your HTML, CSS, Bootstrap, and JavaScript skills.
+						</p>
+						<div class="mb-3">
+							<span class="chip">HTML5</span>
+							<span class="chip">CSS3</span>
+							<span class="chip">Bootstrap 5</span>
+							<span class="chip">JavaScript</span>
+						</div>
+						<a href="#projects" class="btn btn-accent me-2">View Projects</a>
+						<a href="#contact" class="btn btn-outline-dark">Contact Me</a>
+					</div>
+				</div>
+				<div class="col-lg-5">
+					<div class="avatar-wrap fade-up delay-1">
+						<div class="avatar" aria-hidden="true"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section class="pb-5" id="about">
+			<div class="container">
+				<div class="section-card p-4 p-lg-5 fade-up delay-1">
+					<h2 class="section-title">Why hire me?</h2>
+					<p class="section-subtitle">I turn ideas into practical interfaces that feel fast and polished.</p>
+					<div class="row g-3">
+						<div class="col-6 col-md-3">
+							<div class="stat">
+								<span class="number counter" data-target="12">0</span>
+								<small>Completed Projects</small>
+							</div>
+						</div>
+						<div class="col-6 col-md-3">
+							<div class="stat">
+								<span class="number counter" data-target="8">0</span>
+								<small>Happy Clients</small>
+							</div>
+						</div>
+						<div class="col-6 col-md-3">
+							<div class="stat">
+								<span class="number counter" data-target="3">0</span>
+								<small>Years Learning</small>
+							</div>
+						</div>
+						<div class="col-6 col-md-3">
+							<div class="stat">
+								<span class="number counter" data-target="100">0</span>
+								<small>Commitment (%)</small>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="pb-5" id="projects">
+			<div class="container">
+				<h2 class="section-title fade-up">Featured Projects</h2>
+				<p class="section-subtitle fade-up delay-1">Click filters to see my frontend categories.</p>
+
+				<div class="project-filter fade-up delay-1 mb-3" role="group" aria-label="Project Filters">
+					<button class="btn btn-dark filter-btn active" data-filter="all">All</button>
+					<button class="btn btn-outline-dark filter-btn" data-filter="landing">Landing Page</button>
+					<button class="btn btn-outline-dark filter-btn" data-filter="dashboard">Dashboard</button>
+					<button class="btn btn-outline-dark filter-btn" data-filter="ecommerce">E-Commerce</button>
+				</div>
+
+				<div class="row g-4" id="projectGrid">
+					<div class="col-md-6 col-lg-4 project-item" data-category="landing">
+						<article class="project-card">
+							<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80" alt="SaaS landing page preview" />
+							<div class="p-3">
+								<h5 class="mb-2">SaaS Landing</h5>
+								<p class="text-secondary mb-2">A conversion-focused product landing page with smooth scrolling and strong CTA layout.</p>
+								<span class="badge">HTML + Bootstrap</span>
+							</div>
+						</article>
+					</div>
+
+					<div class="col-md-6 col-lg-4 project-item" data-category="dashboard">
+						<article class="project-card">
+							<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Analytics dashboard preview" />
+							<div class="p-3">
+								<h5 class="mb-2">Analytics Dashboard</h5>
+								<p class="text-secondary mb-2">Interactive admin UI with charts, KPI cards, and responsive sidebar navigation.</p>
+								<span class="badge">JavaScript + Charts</span>
+							</div>
+						</article>
+					</div>
+
+					<div class="col-md-6 col-lg-4 project-item" data-category="ecommerce">
+						<article class="project-card">
+							<img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1000&q=80" alt="E-commerce product page preview" />
+							<div class="p-3">
+								<h5 class="mb-2">Product Showcase</h5>
+								<p class="text-secondary mb-2">Clean storefront section with product cards, filter controls, and cart-ready layout.</p>
+								<span class="badge">Bootstrap Components</span>
+							</div>
+						</article>
+					</div>
+
+					<div class="col-md-6 col-lg-4 project-item" data-category="landing">
+						<article class="project-card">
+							<img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80" alt="Portfolio website preview" />
+							<div class="p-3">
+								<h5 class="mb-2">Portfolio Site</h5>
+								<p class="text-secondary mb-2">Personal portfolio design with custom branding, motion effects, and project highlights.</p>
+								<span class="badge">Custom CSS</span>
+							</div>
+						</article>
+					</div>
+
+					<div class="col-md-6 col-lg-4 project-item" data-category="dashboard">
+						<article class="project-card">
+							<img src="https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=1000&q=80" alt="Task manager app preview" />
+							<div class="p-3">
+								<h5 class="mb-2">Task Manager UI</h5>
+								<p class="text-secondary mb-2">Kanban-style interface concept for organizing personal and team productivity workflows.</p>
+								<span class="badge">Responsive Grid</span>
+							</div>
+						</article>
+					</div>
+
+					<div class="col-md-6 col-lg-4 project-item" data-category="ecommerce">
+						<article class="project-card">
+							<img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1000&q=80" alt="Shopping cart interface preview" />
+							<div class="p-3">
+								<h5 class="mb-2">Cart Experience</h5>
+								<p class="text-secondary mb-2">Checkout flow concept with trust badges, order summary, and clear action hierarchy.</p>
+								<span class="badge">UI Prototyping</span>
+							</div>
+						</article>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="pb-5" id="contact">
+			<div class="container">
+				<div class="section-card p-4 p-lg-5 fade-up delay-2">
+					<h2 class="section-title">Contact</h2>
+					<p class="section-subtitle">Send a quick message. This form uses JavaScript validation and success feedback.</p>
+
+					<div class="row g-4">
+						<div class="col-lg-7">
+							<form id="contactForm" novalidate>
+								<div class="row g-3">
+									<div class="col-md-6">
+										<label for="name" class="form-label">Name</label>
+										<input type="text" class="form-control" id="name" required />
+										<div class="invalid-feedback">Please enter your name.</div>
+									</div>
+									<div class="col-md-6">
+										<label for="email" class="form-label">Email</label>
+										<input type="email" class="form-control" id="email" required />
+										<div class="invalid-feedback">Please enter a valid email address.</div>
+									</div>
+									<div class="col-12">
+										<label for="message" class="form-label">Message</label>
+										<textarea class="form-control" id="message" rows="4" required></textarea>
+										<div class="invalid-feedback">Message should be at least 10 characters.</div>
+									</div>
+									<div class="col-12">
+										<button class="btn btn-accent" type="submit">Send Message</button>
+									</div>
+								</div>
+							</form>
+						</div>
+
+						<div class="col-lg-5">
+							<div class="contact-box h-100">
+								<h5 class="mb-3">Quick Info</h5>
+								<p class="mb-2"><strong>Email:</strong>ktkwajahat257@gmail.com</p>
+								<p class="mb-2"><strong>Location:</strong> Islamabad, Pakistan</p>
+								<p class="mb-0"><strong>Focus:</strong> Frontend, responsive UI, modern web interactions</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="py-4">
+		<div class="container text-center">
+			<small>© <span id="year"></span>M.Wajahat Javed. Built with HTML, CSS, JavaScript, and Bootstrap.</small>
+		</div>
+	</footer>
+
+	<div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+		<div id="formToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+			<div class="d-flex">
+				<div class="toast-body">Message sent successfully. I will contact you soon.</div>
+				<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"
+	></script>
+
+	<script>
+		const filterButtons = document.querySelectorAll(".filter-btn");
+		const projectItems = document.querySelectorAll(".project-item");
+
+		filterButtons.forEach((button) => {
+			button.addEventListener("click", () => {
+				filterButtons.forEach((btn) => {
+					btn.classList.remove("active", "btn-dark");
+					btn.classList.add("btn-outline-dark");
+				});
+
+				button.classList.add("active", "btn-dark");
+				button.classList.remove("btn-outline-dark");
+
+				const filter = button.dataset.filter;
+
+				projectItems.forEach((item) => {
+					const match = filter === "all" || item.dataset.category === filter;
+					item.style.display = match ? "block" : "none";
+				});
+			});
+		});
+
+		// Animate counters when they enter viewport.
+		const counters = document.querySelectorAll(".counter");
+		const counterObserver = new IntersectionObserver(
+			(entries, observer) => {
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) {
+						return;
+					}
+
+					const el = entry.target;
+					const target = Number(el.dataset.target);
+					let current = 0;
+					const step = Math.max(1, Math.ceil(target / 45));
+
+					const timer = setInterval(() => {
+						current += step;
+						if (current >= target) {
+							current = target;
+							clearInterval(timer);
+						}
+						el.textContent = current;
+					}, 28);
+
+					observer.unobserve(el);
+				});
+			},
+			{ threshold: 0.45 }
+		);
+
+		counters.forEach((counter) => counterObserver.observe(counter));
+
+		const form = document.getElementById("contactForm");
+		const toastElement = document.getElementById("formToast");
+		const toast = new bootstrap.Toast(toastElement);
+
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+
+			const name = document.getElementById("name");
+			const email = document.getElementById("email");
+			const message = document.getElementById("message");
+
+			const isNameValid = name.value.trim().length > 1;
+			const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+			const isMessageValid = message.value.trim().length >= 10;
+
+			name.classList.toggle("is-invalid", !isNameValid);
+			email.classList.toggle("is-invalid", !isEmailValid);
+			message.classList.toggle("is-invalid", !isMessageValid);
+
+			if (isNameValid && isEmailValid && isMessageValid) {
+				form.reset();
+				name.classList.remove("is-invalid");
+				email.classList.remove("is-invalid");
+				message.classList.remove("is-invalid");
+				toast.show();
+			}
+		});
+
+		document.getElementById("year").textContent = new Date().getFullYear();
+	</script>
+</body>
+</html>
